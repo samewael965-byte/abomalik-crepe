@@ -280,13 +280,18 @@ const ib=$('#instb');
 if(!isApp())ib.style.display='';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 window.addEventListener('appinstalled',()=>{ib.style.display='none';dp=null});
-ib.onclick=async()=>{
-  if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
+ib.onclick=()=>{
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  $('#it').innerHTML=ios
-    ?'١) افتح الموقع في <b>Safari</b>.<br>٢) اضغط زر المشاركة <b>⬆️</b> اللي تحت.<br>٣) اختار <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية).<br>٤) اضغط <b>Add</b> (إضافة).'
-    :'١) افتح الموقع في <b>Chrome</b>.<br>٢) اضغط على <b>⋮</b> فوق.<br>٣) اختار <b>Install app</b> أو <b>Add to Home screen</b> (تثبيت التطبيق).';
+  const A='<div style="margin-bottom:14px"><b style="color:var(--or)">🤖 أندرويد (Chrome)</b><br>١) افتح الموقع في <b>Chrome</b>.<br>٢) اضغط على <b>⋮</b> (التلات نقط) فوق.<br>٣) اختار <b>Install app</b> أو <b>Add to Home screen</b> (تثبيت التطبيق).<br>٤) اضغط <b>Install</b> (تثبيت).</div>';
+  const I='<div style="margin-bottom:14px"><b style="color:var(--or)">🍎 أيفون (Safari)</b><br>١) افتح الموقع في <b>Safari</b>.<br>٢) اضغط زر المشاركة <b>⬆️</b> اللي تحت.<br>٣) اختار <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية).<br>٤) اضغط <b>Add</b> (إضافة).</div>';
+  $('#it').innerHTML=ios?I+A:A+I;
+  $('#idoit').style.display=dp?'':'none';
   $('#im').classList.add('on');
+};
+$('#idoit').onclick=async()=>{
+  if(!dp)return;
+  dp.prompt();try{await dp.userChoice}catch(e){}
+  dp=null;$('#im').classList.remove('on');
 };
 $('#ic').onclick=()=>$('#im').classList.remove('on');
 $('#im').onclick=e=>{if(e.target.id=='im')$('#im').classList.remove('on')};
