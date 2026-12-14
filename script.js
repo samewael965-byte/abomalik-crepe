@@ -271,3 +271,7 @@ $('#mpv').onclick=()=>{mvd.setMonth(mvd.getMonth()-1);mdraw()};
 $('#mnx').onclick=()=>{mvd.setMonth(mvd.getMonth()+1);mdraw()};
 ['#mto','#mtr'].forEach(id=>$(id).onchange=()=>{
   mtg[mk(mvd)]={o:+$('#mto').value||0,r:+$('#mtr').value||0};sv('abuMalekTargets',JSON.stringify(mtg));mdraw()});
+
+
+/* تثبيت التطبيق */
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
